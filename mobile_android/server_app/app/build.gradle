@@ -1,0 +1,67 @@
+plugins {
+    id "com.android.application"
+    id "com.chaquo.python"
+}
+
+def buildPythonPath = providers.environmentVariable("SPIRIT_ANDROID_BUILD_PYTHON").orElse("python3.12")
+def assetsRoot = layout.buildDirectory.dir("generated/runtimeAssets")
+def repositoryRoot = rootProject.projectDir.toPath().resolve("../..").normalize().toFile()
+def nativeHashes = rootProject.file("runtime-native-sha256.json")
+def payloadScript = new File(repositoryRoot, "tools/android/build_server_payload.py")
+
+android {
+    namespace "com.spiritstones.offline.server"
+    compileSdk 35
+    defaultConfig {
+        applicationId "com.spiritstones.offline.server.dev"
+        minSdk 24
+        targetSdk 35
+        versionCode 1
+        versionName "0.1.0-dev"
+        manifestPlaceholders = [
+            spiritServerAppLabel: "Spirit Stones Server Dev",
+            spiritGamePackage: "com.gamevil.spiritstones.global.free",
+            spiritCapabilityAuthority: "com.spiritstones.offline.server.dev.capability",
+            spiritCapabilityPermission: "com.spiritstones.offline.server.dev.permission.CAPABILITY",
+        ]
+        buildConfigField "String", "APP_LABEL", '"Spirit Stones Server Dev"'
+        buildConfigField "String", "GAME_PACKAGE", '"com.gamevil.spiritstones.global.free"'
+        buildConfigField "String", "CAPABILITY_AUTHORITY", '"com.spiritstones.offline.server.dev.capability"'
+        buildConfigField "String", "CAPABILITY_PERMISSION", '"com.spiritstones.offline.server.dev.permission.CAPABILITY"'
+        buildConfigField "int", "TLS_PORT", "8443"
+        buildConfigField "int", "PYTHON_PORT", "18443"
+        ndk { abiFilters "arm64-v8a", "x86_64" }
+    }
+    buildFeatures { buildConfig true }
+    packagingOptions {
+        jniLibs {
+            useLegacyPackaging true
+            keepDebugSymbols += "**/*.so"
+        }
+    }
+    sourceSets.main.assets.srcDir(assetsRoot)
+}
+
+chaquopy {
+    defaultConfig {
+        version = "3.12"
+        buildPython(buildPythonPath.get())
+        extractPackages("*")
+    }
+}
+
+tasks.register("preparePublicPayload", Exec) {
+    inputs.files(payloadScript, nativeHashes)
+    inputs.files(fileTree(new File(repositoryRoot, "server")) {
+        include "*.py", "*.schema.json", "federation_guild_policy.json", "state_schema.json", "campaign_data/lands_1_3.schema.json"
+    })
+    outputs.dir(assetsRoot.map { it.dir("security") })
+    commandLine buildPythonPath.get(), payloadScript,
+        "--source-root", repositoryRoot,
+        "--output", assetsRoot.get().dir("security").asFile,
+        "--native-hashes", nativeHashes
+}
+
+tasks.matching { it.name.startsWith("merge") && it.name.endsWith("Assets") }.configureEach {
+    dependsOn("preparePublicPayload")
+}

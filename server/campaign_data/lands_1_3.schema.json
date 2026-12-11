@@ -1,0 +1,501 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "lands_1_3.schema.json",
+  "title": "Spirit Stones production campaign authoring manifest",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "campaign_id",
+    "dimensions",
+    "editing_policy",
+    "lands"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "campaign_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "dimensions": {
+      "type": "object",
+      "required": [
+        "lands",
+        "locations",
+        "dungeons",
+        "stages"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "lands": {
+          "const": 3
+        },
+        "locations": {
+          "const": 31
+        },
+        "dungeons": {
+          "const": 186
+        },
+        "stages": {
+          "const": 1116
+        }
+      }
+    },
+    "editing_policy": {
+      "type": "object"
+    },
+    "lands": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "$ref": "#/$defs/land"
+      }
+    },
+    "reconstruction": {
+      "type": "object"
+    }
+  },
+  "$defs": {
+    "confidence": {
+      "enum": [
+        "confirmed_native",
+        "confirmed_external",
+        "high_best_fit",
+        "medium_best_fit",
+        "low_guess"
+      ]
+    },
+    "land": {
+      "type": "object",
+      "required": [
+        "land",
+        "id",
+        "name",
+        "confidence",
+        "locations"
+      ],
+      "properties": {
+        "land": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 3
+        },
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "confidence": {
+          "$ref": "#/$defs/confidence"
+        },
+        "locations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/location"
+          }
+        }
+      }
+    },
+    "location": {
+      "type": "object",
+      "required": [
+        "location",
+        "name",
+        "dungeons"
+      ],
+      "properties": {
+        "location": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 13
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "dungeons": {
+          "type": "array",
+          "minItems": 6,
+          "maxItems": 6,
+          "items": {
+            "$ref": "#/$defs/dungeon"
+          }
+        }
+      }
+    },
+    "dungeon": {
+      "type": "object",
+      "required": [
+        "dungeon",
+        "name",
+        "stages"
+      ],
+      "properties": {
+        "dungeon": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 6
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "stages": {
+          "type": "array",
+          "minItems": 6,
+          "maxItems": 6,
+          "items": {
+            "$ref": "#/$defs/stage"
+          }
+        }
+      }
+    },
+    "stage": {
+      "type": "object",
+      "required": [
+        "stage",
+        "stage_id",
+        "native_stage_id",
+        "name",
+        "background",
+        "encounter",
+        "economy",
+        "objective",
+        "special_blocks",
+        "unlock",
+        "story",
+        "provenance"
+      ],
+      "properties": {
+        "stage": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 6
+        },
+        "stage_id": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "native_stage_id": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1116
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "background": {
+          "type": "object",
+          "required": [
+            "id",
+            "mode",
+            "confidence"
+          ],
+          "properties": {
+            "id": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 32
+            },
+            "mode": {
+              "enum": [
+                "candidate_only",
+                "replace"
+              ]
+            },
+            "confidence": {
+              "$ref": "#/$defs/confidence"
+            }
+          }
+        },
+        "encounter": {
+          "type": "object",
+          "required": [
+            "mode",
+            "boss_id",
+            "boss_name",
+            "confidence"
+          ],
+          "properties": {
+            "mode": {
+              "enum": [
+                "inherit_artifact",
+                "explicit"
+              ]
+            },
+            "boss_id": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "boss_name": {
+              "type": "string"
+            },
+            "confidence": {
+              "$ref": "#/$defs/confidence"
+            },
+            "waves": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 5,
+              "items": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 4,
+                "items": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            },
+            "monster_stats": {
+              "type": "object"
+            }
+          }
+        },
+        "economy": {
+          "type": "object",
+          "required": [
+            "stamina",
+            "gold",
+            "exp",
+            "mode",
+            "confidence",
+            "first_clear"
+          ],
+          "properties": {
+            "stamina": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "gold": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "exp": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "mode": {
+              "enum": [
+                "inherit_artifact",
+                "replace"
+              ]
+            },
+            "confidence": {
+              "$ref": "#/$defs/confidence"
+            },
+            "first_clear": {
+              "type": "object",
+              "required": [
+                "mode",
+                "replay_key",
+                "rewards",
+                "confidence"
+              ],
+              "properties": {
+                "mode": {
+                  "enum": [
+                    "inherit_artifact",
+                    "replace"
+                  ]
+                },
+                "replay_key": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "rewards": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "type": "object"
+                  }
+                },
+                "confidence": {
+                  "$ref": "#/$defs/confidence"
+                }
+              }
+            }
+          }
+        },
+        "balance_policy": {
+          "type": "object"
+        },
+        "objective": {
+          "type": "object",
+          "required": [
+            "kind",
+            "stage_type",
+            "native_mission_type",
+            "turn_limit",
+            "mission_info",
+            "boss",
+            "confidence"
+          ],
+          "properties": {
+            "kind": {
+              "enum": [
+                "normal",
+                "boss",
+                "door",
+                "rescue"
+              ]
+            },
+            "stage_type": {
+              "enum": [
+                0,
+                2,
+                3,
+                4
+              ]
+            },
+            "native_mission_type": {
+              "enum": [
+                0,
+                2,
+                3,
+                4
+              ]
+            },
+            "turn_limit": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 1
+            },
+            "mission_info": {
+              "type": [
+                "object",
+                "null"
+              ]
+            },
+            "boss": {
+              "type": [
+                "object",
+                "null"
+              ]
+            },
+            "confidence": {
+              "$ref": "#/$defs/confidence"
+            }
+          }
+        },
+        "special_blocks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/special_block"
+          }
+        },
+        "unlock": {
+          "type": "object",
+          "required": [
+            "requires_stage_id",
+            "unlocks_stage_id",
+            "is_location_clear"
+          ],
+          "properties": {
+            "requires_stage_id": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "unlocks_stage_id": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "is_location_clear": {
+              "type": "boolean"
+            }
+          }
+        },
+        "story": {
+          "type": "object"
+        },
+        "provenance": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1
+        },
+        "reconstruction": {
+          "type": "object"
+        }
+      }
+    },
+    "special_block": {
+      "type": "object",
+      "required": [
+        "registry_id",
+        "wave",
+        "native_type",
+        "count",
+        "cells",
+        "confidence",
+        "native_emission"
+      ],
+      "properties": {
+        "registry_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "wave": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2
+        },
+        "native_type": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "count": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "cells": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "required": [
+              "row",
+              "column"
+            ],
+            "properties": {
+              "row": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 5
+              },
+              "column": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 7
+              }
+            }
+          }
+        },
+        "confidence": {
+          "$ref": "#/$defs/confidence"
+        },
+        "mapping_confidence": {
+          "$ref": "#/$defs/confidence"
+        },
+        "native_emission": {
+          "type": "boolean"
+        }
+      }
+    }
+  }
+}

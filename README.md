@@ -1,0 +1,27 @@
+# Spirit Stones Offline Server
+
+Community server software for the original Spirit Stones Android client. This repository includes the Python server, a loopback demo with synthetic data, Android tools, a generic deployment example, and a static download page. The original game's APK and assets are separate inputs. The Godot remake is a separate project.
+
+## Run the local demo
+
+From the repository root with Python 3.11 or newer installed, run the automated server check below.
+
+~~~sh
+python -B server/smoke_public.py
+~~~
+
+See [Quickstart](docs/quickstart.md) for interactive startup, expected results, and troubleshooting. The server check exercises the local service. An end-to-end gameplay check requires a locally supplied compatible client and game data.
+
+## Documentation
+
+| To do | Read |
+| --- | --- |
+| Start the server and verify your checkout | [Quickstart](docs/quickstart.md) |
+| See how the server, Android projects, and website fit together | [Architecture and supported workflows](docs/architecture.md) |
+| Configure an isolated instance and understand self-hosting requirements | [Server configuration](docs/self-hosting.md) |
+| Build the Android companion or embedded server | [Android](docs/android.md) |
+| Understand source, fixtures, and game data provenance | [Data and provenance](docs/data-and-provenance.md) |
+| Preview the download site and prepare release artifacts | [Maintainer guide](docs/maintainer-guide.md) |
+| Make a contribution or report a security issue | [Contributing](CONTRIBUTING.md) and [Security](SECURITY.md) |
+
+The [MIT License](LICENSE) covers the project-authored contributions described in [Data and provenance](docs/data-and-provenance.md). Dependencies and separately supplied material keep their own terms.

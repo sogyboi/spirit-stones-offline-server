@@ -1,0 +1,7 @@
+{
+  "release": {
+    "version": "Example build",
+    "url": "https://downloads.example.org/releases/example.apk",
+    "sha256": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+  }
+}

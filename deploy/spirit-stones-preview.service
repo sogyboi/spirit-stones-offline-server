@@ -1,0 +1,16 @@
+[Unit]
+Description=Spirit Stones Offline Server loopback preview
+After=network.target
+
+[Service]
+Type=simple
+DynamicUser=yes
+StateDirectory=spirit-stones-offline-server
+WorkingDirectory=/opt/spirit-stones-offline-server
+ExecStart=/usr/bin/python3 -B server/run_local.py --state-dir /var/lib/spirit-stones-offline-server --port 8443
+Restart=on-failure
+NoNewPrivileges=yes
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target

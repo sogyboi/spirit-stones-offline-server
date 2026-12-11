@@ -1,0 +1,21 @@
+{
+  "account": {
+    "profile": "player"
+  },
+  "economy": {
+    "profile": "canonical"
+  },
+  "battle": {
+    "all_systems_accessible": false
+  },
+  "identity": {
+    "reject_unknown_login_keys": true
+  },
+  "mail": {
+    "seed_test_gifts": false
+  },
+  "hellgate_reward_view": {
+    "raid_enabled": false,
+    "card_id": 6
+  }
+}

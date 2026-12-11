@@ -1,0 +1,22 @@
+{
+  "arm64-v8a": {
+    "libchaquopy_java.so": "44f186f4a4daf1c65acabf0803703f41f7d2748799e8e94ba73217b7ba7b14a1",
+    "libcrypto_chaquopy.so": "766c1744b32da624ca78d3996806b43631f28222576ba80bb5688e5c3041f0be",
+    "libcrypto_python.so": "c6c31b928c480e77ca85f9e34286ca922d6c56fd79567b34d442bbcc6817d10e",
+    "libpython3.12.so": "47c7da8d833f504b76c7720ecd76cf57f80f597e390cac1b6321f9b8f40dcf3c",
+    "libsqlite3_chaquopy.so": "1e348dceef9c46754e6be14f2a58e6d34441afb03974b36fa0710f8ee50ebf2d",
+    "libsqlite3_python.so": "6b0f0012ffff95d2420e88fd420d0d65dc4d63d943c1011567978f6203d118dd",
+    "libssl_chaquopy.so": "024d7a7696e789443642645df35929994aa8a4a3cb4d46b2fe7415d64f9a2282",
+    "libssl_python.so": "60b083de76e184b19bb830e80f9f6b155f6db87e309018d007db6439db45145e"
+  },
+  "x86_64": {
+    "libchaquopy_java.so": "5af9f3f9df656d0ed2e15229d53927d61687478868e48d384b7b5384d9f73f29",
+    "libcrypto_chaquopy.so": "b582c9ede7b21e16bfbd05ad7ad6fc428e785035a6f222810a9bee52966b6e66",
+    "libcrypto_python.so": "d59de34d0dcee304e06681c8022bd4805dab5ea336b9af8fd58a00f5598062be",
+    "libpython3.12.so": "af34d6528209862800b7dd7f04e0b3f672db2ad84cf828108c42cb67fbe6d985",
+    "libsqlite3_chaquopy.so": "fbaa66914e0971e119c50e7eca3df8593d1c59cdc1c7b045815b8bf06f1868ee",
+    "libsqlite3_python.so": "909cccb83a9e8fe07a84bb1539a18e4197fdd7efc83dcd51bf74476f45034e24",
+    "libssl_chaquopy.so": "4a3f2907be854faf1a7def9209489e65045a0a52fb1080aa6b0af85feac34fee",
+    "libssl_python.so": "06c6228376f4557500f9a38f8e0e56be66d22d8b3c5a7e45bb6a650e548d05cb"
+  }
+}

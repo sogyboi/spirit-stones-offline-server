@@ -1,0 +1,54 @@
+{
+  "policyId": "federation-guild-reconstructed-v1",
+  "policySource": "Explicit reconstruction policy; retired service values are not yet evidenced.",
+  "limits": {
+    "maxMembers": 30,
+    "maxPendingApplications": 100,
+    "maxPendingInvitations": 100,
+    "applicationLifetimeSeconds": 604800,
+    "invitationLifetimeSeconds": 604800,
+    "donationsPerMemberPerUtcDay": 10,
+    "feedPurchasesPerMemberPerUtcDay": 20,
+    "maxFeedInventoryPerType": 10000,
+    "maxGuildGold": 2147483647,
+    "maxContributionPerMember": 2147483647,
+    "maxMonsterLevel": 100,
+    "maxBadge": 999,
+    "maxCommentUtf8Bytes": 240,
+    "maxNoticeUtf8Bytes": 500
+  },
+  "donationTiers": {
+    "gold_100": {"currency": "gold", "cost": 100, "contribution": 100, "guildGold": 100},
+    "gold_1000": {"currency": "gold", "cost": 1000, "contribution": 1000, "guildGold": 1000},
+    "gold_10000": {"currency": "gold", "cost": 10000, "contribution": 10000, "guildGold": 10000},
+    "gold_50000": {"currency": "gold", "cost": 50000, "contribution": 50000, "guildGold": 50000}
+  },
+  "feedPurchases": {
+    "normal": {"currency": "gold", "cost": 1000, "quantity": 1},
+    "good": {"currency": "gems", "cost": 10, "quantity": 1}
+  },
+  "feedEffects": {
+    "normal": {"exp": 25},
+    "good": {"exp": 50}
+  },
+  "monsterPurchaseCosts": {
+    "1": 500,
+    "2": 1000,
+    "3": 1500,
+    "4": 2000,
+    "5": 2500,
+    "6": 3000,
+    "7": 3500,
+    "8": 4000
+  },
+  "monsterExperience": {
+    "baseExpToNextLevel": 100,
+    "additionalExpPerLevel": 25
+  },
+  "rewards": {
+    "attendance.daily": {"eligibility": "attendance_day", "reward": {"gold": 100}},
+    "contribution.100": {"eligibility": "contribution_threshold", "threshold": 100, "reward": {"gold": 100}},
+    "contribution.1000": {"eligibility": "contribution_threshold", "threshold": 1000, "reward": {"gold": 1000}},
+    "contribution.5000": {"eligibility": "contribution_threshold", "threshold": 5000, "reward": {"gold": 5000}}
+  }
+}
