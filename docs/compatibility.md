@@ -13,11 +13,13 @@ The public checkout supports a synthetic server preview and two Android developm
 
 ## Original client versions
 
-No original-client APK version or checksum has been verified end to end with this public checkout. When contributing a result, record the app version and build number, APK SHA-256, Android version and CPU architecture, server commit, and the furthest workflow you verified. Share sanitized steps and the checksum. Keep the APK and game data with your own authorized test inputs. See [Data and provenance](data-and-provenance.md).
+The stock `2.2.6` APK (version code `226`, SHA-256 `13c94404666b747b1b92471deeb8d0bc8ace747e39d0a974db335a5e28fadaba`) completed account creation and login against Server 210 from a public checkout. The test used an isolated Android 11 emulator, emulator-only TLS trust, and separately supplied assets. The client then crashed in its native rendering thread before reaching the main menu. A retry with the historical local resource flags reproduced the crash.
 
-## Separate offline pair test
+When contributing a result, record the app version and build number, APK SHA-256, Android version and CPU architecture, server commit, and the furthest workflow you verified. Share sanitized steps and the checksum. Keep the APK and game data with your own authorized test inputs. See [Data and provenance](data-and-provenance.md).
 
-On a fresh Android 11 Google APIs x86-64 emulator with 32-bit ARM translation, the local SSOS 108 app started its embedded server and opened the paired game. With a new local profile, the game completed onboarding, skipped social sign-in, and granted the first daily reward. The APKs below were supplied as local inputs for this separate test. Building the public checkout produces the development packages in the [Android guide](android.md).
+## Historical offline pair test
+
+SSOS 108 was an older offline pair. On a fresh Android 11 Google APIs x86-64 emulator with 32-bit ARM translation, its embedded server and game completed onboarding with a new local profile and granted the first daily reward. The current live releases are [Server 210 and online Build 239](production-builds.md).
 
 | Local test input | Version | SHA-256 |
 | --- | --- | --- |

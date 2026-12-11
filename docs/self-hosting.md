@@ -2,6 +2,8 @@
 
 Use [Quickstart](quickstart.md) to establish that the checkout works before configuring a running instance. Each instance should have its own state directory and keys. Select a different directory for testing and keep it outside the Git checkout.
 
+See [Production builds](production-builds.md) for a Server 210 deployment candidate in the ZimaBoard release format.
+
 ## Choose a deployment scope
 
 | Scope | Listener and data | Intended use |

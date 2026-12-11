@@ -2,6 +2,8 @@
 
 The notification companion and the embedded server are separate Android development builds. The original game client is a separate input for compatibility testing. Build and sign Android components in a disposable workspace outside the checkout, using a local development key for your own devices.
 
+For the current online player APK, see [Production builds](production-builds.md). The sections below cover development apps and original-client compatibility.
+
 ## Notification companion
 
 ### Requirements

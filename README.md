@@ -1,6 +1,6 @@
 # Spirit Stones Offline Server
 
-Community server software for the original Spirit Stones Android client. This repository includes the Python server, a loopback demo with synthetic data, Android tools, a generic deployment example, and a static download page. The original game's APK and assets are separate inputs. The Godot remake is a separate project.
+Community server software for the original Spirit Stones Android client. This repository tracks the live Server 210 source and the Android Build 239 update. It also includes a synthetic loopback demo, Android development tools, and a static download page. The original game and its assets are separate inputs. The Godot remake is a separate project.
 
 ## Run the local demo
 
@@ -17,6 +17,7 @@ See [Quickstart](docs/quickstart.md) for interactive startup, expected results, 
 | To do | Read |
 | --- | --- |
 | Start the server and verify your checkout | [Quickstart](docs/quickstart.md) |
+| Package a ZimaBoard candidate or rebuild the current player APK | [Production builds](docs/production-builds.md) |
 | See which workflows have been tested and which still need a device | [Compatibility](docs/compatibility.md) |
 | See how the server, Android projects, and website fit together | [Architecture and supported workflows](docs/architecture.md) |
 | Configure an isolated instance and understand self-hosting requirements | [Server configuration](docs/self-hosting.md) |
