@@ -17,6 +17,7 @@ See [Quickstart](docs/quickstart.md) for interactive startup, expected results, 
 | To do | Read |
 | --- | --- |
 | Start the server and verify your checkout | [Quickstart](docs/quickstart.md) |
+| See which workflows have been tested and which still need a device | [Compatibility](docs/compatibility.md) |
 | See how the server, Android projects, and website fit together | [Architecture and supported workflows](docs/architecture.md) |
 | Configure an isolated instance and understand self-hosting requirements | [Server configuration](docs/self-hosting.md) |
 | Build the Android companion or embedded server | [Android](docs/android.md) |

@@ -1,0 +1,14 @@
+when:
+  - event: [push, pull_request]
+
+steps:
+  - name: server-and-privacy
+    image: python:3.12-bookworm
+    commands:
+      - python -B server/smoke_public.py
+      - python -B tools/audit_public_tree.py
+
+  - name: download-site
+    image: node:24-bookworm
+    commands:
+      - node --test download_site/tests/release.test.mjs
